@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "date": "2026-07-02",
+    "group": {
+      "title": "Accessible interfaces",
+      "instructor": "Amina"
+    },
+    "record": {
+      "title": "Semantic markup",
+      "minutes": "5",
+      "content": "Use headings in order so readers can navigate a page by section."
+    },
+    "status": "Not started"
+  }
+]
