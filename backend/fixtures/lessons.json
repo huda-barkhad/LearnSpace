@@ -11,5 +11,18 @@
       "content": "Use headings in order so readers can navigate a page by section."
     },
     "status": "Not started"
+  },
+  {
+    "date": "2026-07-06",
+    "group": {
+      "title": "Working with data",
+      "instructor": "Ali"
+    },
+    "record": {
+      "title": "Reading a table",
+      "minutes": "6",
+      "content": "Identify the primary key and read each column label before comparing rows."
+    },
+    "status": "Studying"
   }
 ]
