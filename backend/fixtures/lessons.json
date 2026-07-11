@@ -24,5 +24,18 @@
       "content": "Identify the primary key and read each column label before comparing rows."
     },
     "status": "Studying"
+  },
+  {
+    "date": "2026-07-11",
+    "group": {
+      "title": "Web fundamentals",
+      "instructor": "Sara"
+    },
+    "record": {
+      "title": "HTTP requests",
+      "minutes": "7",
+      "content": "GET reads a resource. POST submits new information to the server."
+    },
+    "status": "Completed"
   }
 ]
