@@ -37,5 +37,18 @@
       "content": "GET reads a resource. POST submits new information to the server."
     },
     "status": "Completed"
+  },
+  {
+    "date": "2026-07-16",
+    "group": {
+      "title": "Accessible interfaces",
+      "instructor": "Amina"
+    },
+    "record": {
+      "title": "Keyboard navigation",
+      "minutes": "8",
+      "content": "Press Tab and Shift+Tab to move through the interface in both directions."
+    },
+    "status": "Not started"
   }
 ]
