@@ -50,5 +50,18 @@
       "content": "Press Tab and Shift+Tab to move through the interface in both directions."
     },
     "status": "Not started"
+  },
+  {
+    "date": "2026-08-02",
+    "group": {
+      "title": "Working with data",
+      "instructor": "Ali"
+    },
+    "record": {
+      "title": "Filtering records",
+      "minutes": "9",
+      "content": "Filter dates before computing a monthly average."
+    },
+    "status": "Studying"
   }
 ]
