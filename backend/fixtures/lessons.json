@@ -63,5 +63,18 @@
       "content": "Filter dates before computing a monthly average."
     },
     "status": "Studying"
+  },
+  {
+    "date": "2026-08-06",
+    "group": {
+      "title": "Web fundamentals",
+      "instructor": "Sara"
+    },
+    "record": {
+      "title": "Responsive layouts",
+      "minutes": "10",
+      "content": "Use flexible widths and test narrow screens."
+    },
+    "status": "Completed"
   }
 ]
