@@ -76,5 +76,18 @@
       "content": "Use flexible widths and test narrow screens."
     },
     "status": "Completed"
+  },
+  {
+    "date": "2026-08-11",
+    "group": {
+      "title": "Accessible interfaces",
+      "instructor": "Amina"
+    },
+    "record": {
+      "title": "Focus indicators",
+      "minutes": "11",
+      "content": "Keep a visible outline on focused buttons and links."
+    },
+    "status": "Not started"
   }
 ]
