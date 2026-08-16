@@ -89,5 +89,18 @@
       "content": "Keep a visible outline on focused buttons and links."
     },
     "status": "Not started"
+  },
+  {
+    "date": "2026-08-16",
+    "group": {
+      "title": "Working with data",
+      "instructor": "Ali"
+    },
+    "record": {
+      "title": "Missing values",
+      "minutes": "12",
+      "content": "An empty cell is not necessarily zero. Document how you handle missing values."
+    },
+    "status": "Studying"
   }
 ]
