@@ -102,5 +102,18 @@
       "content": "An empty cell is not necessarily zero. Document how you handle missing values."
     },
     "status": "Studying"
+  },
+  {
+    "date": "2026-09-02",
+    "group": {
+      "title": "Web fundamentals",
+      "instructor": "Sara"
+    },
+    "record": {
+      "title": "Client state",
+      "minutes": "13",
+      "content": "Store transient form input in client state."
+    },
+    "status": "Completed"
   }
 ]
