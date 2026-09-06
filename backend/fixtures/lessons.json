@@ -115,5 +115,18 @@
       "content": "Store transient form input in client state."
     },
     "status": "Completed"
+  },
+  {
+    "date": "2026-09-06",
+    "group": {
+      "title": "Accessible interfaces",
+      "instructor": "Amina"
+    },
+    "record": {
+      "title": "Form labels",
+      "minutes": "14",
+      "content": "Associate a visible label with each form field."
+    },
+    "status": "Not started"
   }
 ]
