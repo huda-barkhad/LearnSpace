@@ -128,5 +128,18 @@
       "content": "Associate a visible label with each form field."
     },
     "status": "Not started"
+  },
+  {
+    "date": "2026-09-11",
+    "group": {
+      "title": "Working with data",
+      "instructor": "Ali"
+    },
+    "record": {
+      "title": "Charts and scales",
+      "minutes": "15",
+      "content": "A bar chart should use a zero baseline for length comparisons."
+    },
+    "status": "Studying"
   }
 ]
