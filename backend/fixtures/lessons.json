@@ -141,5 +141,18 @@
       "content": "A bar chart should use a zero baseline for length comparisons."
     },
     "status": "Studying"
+  },
+  {
+    "date": "2026-09-16",
+    "group": {
+      "title": "Web fundamentals",
+      "instructor": "Sara"
+    },
+    "record": {
+      "title": "Testing a page",
+      "minutes": "16",
+      "content": "Check your page with keyboard navigation and browser zoom."
+    },
+    "status": "Completed"
   }
 ]
