@@ -6,6 +6,14 @@ Publish courses, study lessons and track each learner’s progress independently
 
 ![Backend](https://github.com/huda-barkhad/LearnSpace/actions/workflows/backend-ci.yml/badge.svg) ![Frontend](https://github.com/huda-barkhad/LearnSpace/actions/workflows/frontend-ci.yml/badge.svg)
 
+## Explore LearnSpace
+
+[Frontend](frontend/src/features/lessons/) · [Backend](backend/app/) · [Controllers](backend/app/controllers/) · [Routes](backend/app/routes/) · [Models](backend/app/models/) · [Services](backend/app/services/) · [API reference](docs/api.md)
+
+**Follow a request**
+
+[routes/lessons.mjs](backend/app/routes/lessons.mjs) → [controllers/lessons.mjs](backend/app/controllers/lessons.mjs) → [services/lessons.mjs](backend/app/services/lessons.mjs) → [repositories/lessons.mjs](backend/app/repositories/lessons.mjs)
+
 ## What you can do
 
 - Create courses with named instructors and ordered text lessons.
