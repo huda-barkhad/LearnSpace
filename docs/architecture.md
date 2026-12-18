@@ -1,13 +1,7 @@
-# Architecture
+# LearnSpace architecture
 
-Next.js App Router → documents feature → REST v1 → documents service → repository → SQLite.
+Next.js App Router → REST routes → authentication and JSON middleware → controllers → services → repositories → SQLite.
 
-The Node modular monolith runs separately from Next.js. The service validates input before opening a write transaction. A SHA-256 digest maps each random bearer key to a workspace and role.
+The course controller creates the parent. The lesson service verifies membership before writing. Models validate the domain fields and analytics derives completion percentages per workspace key.
 
-## AI boundary
-
-One fixed read tool, `search_documents`, runs with the authenticated principal. The assistant submits up to eight matching passages to OpenRouter. One model call per request, no retries. Output must reference supplied IDs. Citation checks establish provenance, not semantic correctness. Review every answer. History is stored locally and never automatically replayed.
-
-## Operations
-
-Serve both processes over HTTPS behind a rate-limiting reverse proxy. Configure WEB_ORIGIN to the exact frontend origin. Set HOST=0.0.0.0 only behind a protected network boundary. Use persistent storage for DB_FILE and back it up. CI produces build artifacts. Hosting, external deployment and provider billing require separate configuration.
+The optional assistant uses one bounded call to OpenRouter with up to 20 recent lessons from the selected course. Only IDs included in the supplied evidence are accepted as citations. Validate the answer before use. Questions and answers are stored locally.

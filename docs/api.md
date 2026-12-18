@@ -1,23 +1,43 @@
-# REST v1
+# LearnSpace REST API
 
-[OpenAPI contract](../backend/openapi.json) · Also available at /openapi.json
+[OpenAPI schema](../backend/openapi.json) · [Local schema](http://localhost:4000/openapi.json)
 
-Send Authorization with Bearer and a provisioned workspace key. Writes use JSON.
+Send a bearer workspace key in the Authorization header and JSON for writes. GET /health is public.
 
-| Method | Endpoint          | Purpose                           |
-| ------ | ----------------- | --------------------------------- |
-| GET    | /api/v1/documents | Read workspace records and totals |
-| POST   | /api/v1/documents | Index document                    |
-| POST   | /api/v1/ask       | Ask with scoped sources           |
-| POST   | /api/v1/search    | Search passages                   |
+| Method | Path | Action |
+|---|---|---|
+| GET | /api/v1/workspace | List records and metrics |
+| POST | /api/v1/courses | Create course |
+| POST | /api/v1/lessons | Create lesson |
+| PATCH | /api/v1/lessons | Update personal progress |
+| POST | /api/v1/ask | Ask about one course |
 
-## Create example
+## Create a course
 
-```json
+POST /api/v1/courses
+
+~~~json
 {
-  "title": "Returns policy",
-  "text": "Unopened products can be returned within 14 days."
+  "title": "Accessible interfaces",
+  "instructor": "Hani"
 }
-```
+~~~
 
-Invalid data returns 400, missing keys 401, restricted operations 403 and missing records 404. An unconfigured model returns 503. Health checks use GET /health.
+## Create a lesson
+
+Use the returned createdId as parentId in POST /api/v1/lessons.
+
+~~~json
+{
+  "title": "Keyboard basics",
+  "content": "Use Tab to move between controls. A visible focus ring helps you keep your place.",
+  "minutes": "10",
+  "parentId": 1
+}
+~~~
+
+## Status values
+
+Not started · Studying · Completed
+
+PATCH /api/v1/lessons accepts id and status. Missing credentials return 401, restricted actions 403 and unknown or foreign records 404.

@@ -1,58 +1,71 @@
-# DocuMind
+# LearnSpace
 
-**Find a passage, compare sources and ask questions with citations.**
+**Online learning management SaaS**
 
-![Backend](https://github.com/Hudabark20/DocuMind/actions/workflows/backend-ci.yml/badge.svg) ![Frontend](https://github.com/Hudabark20/DocuMind/actions/workflows/frontend-ci.yml/badge.svg)
+Publish courses, study lessons and track each learner’s progress independently.
 
-Next.js · Node.js 24+ · SQLite · OpenRouter · GitHub Actions
+![Backend](https://github.com/huda-barkhad/LearnSpace/actions/workflows/backend-ci.yml/badge.svg) ![Frontend](https://github.com/huda-barkhad/LearnSpace/actions/workflows/frontend-ci.yml/badge.svg)
 
-## Try it in a minute
+## What you can do
 
-Paste the returns policy or import a text file. Search for “returned” and check the passage number before asking the assistant.
+- Create courses with named instructors and ordered text lessons.
+- Track study time and personal completion percentages.
+- Ask a tutor about the selected course and check the cited lessons.
 
-Every passage has a document ID and sequence number. Local search works offline. AI answers include the retrieved passages so you can verify each citation.
+## Try it locally
 
-## Run locally
+Install Node.js 24+ with npm. In one terminal, run the following from the project root.
 
-Install Node.js 24+ and npm. From the repository root, start the API in one terminal.
-
-```sh
+~~~sh
 cd backend
 npm run provision -- demo admin
+npm run seed -- demo
 npm start
-```
+~~~
 
-Copy the generated key privately. Start the UI in a second terminal from the repository root.
+Save the generated key privately. The optional seed imports three courses and twelve lessons once per workspace. In a second terminal, start the frontend from the project root.
 
-```sh
+~~~sh
 cd frontend
 npm ci
 npm run dev
-```
+~~~
 
-Open [localhost:3000](http://localhost:3000), enter your key and choose **Continue**. To test read-only access, run `npm run provision -- demo viewer` in backend. A different workspace name creates an isolated dataset.
+Open [localhost:3000](http://localhost:3000) and enter the key. Use a fresh workspace name instead of demo for an empty workspace. To add a learner, run npm run provision -- demo viewer inside backend.
 
-## Optional AI
+## Walkthrough
 
-Copy [backend/.env.example](backend/.env.example) to `backend/.env`. Set `OPENROUTER_API_KEY` and `AI_DEFAULT_MODEL` to a JSON-capable model. Restart the API. Keep secrets out of the browser and version control. The core workflow works without a model.
+Create a course and add two lessons. Sign in with a learner key and mark one lesson Completed. That learner sees 50% progress. A second learner starts at zero.
 
-What is the returns window? Try this question after adding matching records. The model receives selected workspace data. Use synthetic data for testing.
+## How it works
 
-## Verification
+| Layer | Implementation |
+|---|---|
+| UI | Next.js App Router, React, feature components |
+| API | Node.js REST, controllers, role checks, validation |
+| Storage | SQLite, tenant-scoped repositories, migrations |
+| Assistant | Optional OpenRouter integration with scoped citations |
+| Tests | Node test runner, Playwright, GitHub Actions |
 
-```sh
+Copy [backend/.env.example](backend/.env.example) to backend/.env for optional AI. Set OPENROUTER_API_KEY and AI_DEFAULT_MODEL. The server sends selected records and questions to OpenRouter only on request. Keep keys private and use fictional data.
+
+## Checks
+
+~~~sh
 npm test --prefix backend
 npm test --prefix frontend
 npm run build --prefix frontend
 npm install --no-save @playwright/test@1.66.1
 npx playwright install chromium
 npx playwright test
-```
+~~~
 
-Stop local servers before E2E and use a disposable DB_FILE. The test creates a demo record. CI tests both services and packages artifacts on pushes and pull requests.
+Stop local servers before browser tests and use a disposable database. CI builds and tests both layers.
 
-## MVP boundaries
+## Sample scope
 
-UTF-8 text and Markdown only. Search ranks word overlap, without hosted embeddings. No PDF parsing or OCR. This is a single-server MVP with operator-provisioned access. Production use requires key lifecycle management, rate limits, backups and a data retention policy.
+Lessons are text-based. A workspace key grants access to the entire course library. No video hosting, graded exams or certificates. This learning project uses operator-issued workspace keys. Add rate limits, credential rotation and backups before production use.
 
-[System spec](docs/system-spec.md) · [Architecture](docs/architecture.md) · [Database](docs/database.md) · [REST API](docs/api.md) · [License](LICENSE)
+**Demo timeline · July – September 2026.** The [sample records](backend/fixtures/lessons.json) use fictional dates. Commits labeled Sample timeline have matching simulated author dates for the contribution calendar. Git retains the actual commit timestamps.
+
+[Specification](docs/system-spec.md) · [Architecture](docs/architecture.md) · [Database](docs/database.md) · [API](docs/api.md) · [License](LICENSE)

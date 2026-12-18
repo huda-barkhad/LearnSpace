@@ -1,8 +1,8 @@
 import "./globals.css";
 export const metadata = {
-  title: "DocuMind • Document library",
+  title: "LearnSpace | Online learning management",
   description:
-    "Find a passage, compare sources and ask questions with citations.",
+    "Publish courses, study lessons and track each learner’s progress independently.",
 };
 export default function Layout({ children }) {
   return (

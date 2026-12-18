@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "DocuMind",
+    "title": "LearnSpace",
     "version": "1.0.0"
   },
   "security": [
@@ -18,36 +18,46 @@
     }
   },
   "paths": {
-    "/api/v1/documents": {
+    "/api/v1/workspace": {
       "get": {
-        "summary": "Read workspace records and totals",
+        "summary": "List workspace data and metrics",
         "responses": {
           "200": {
             "description": "Success"
           },
+          "400": {
+            "description": "Invalid input"
+          },
           "401": {
-            "description": "Invalid workspace key"
+            "description": "Invalid key"
           },
           "403": {
-            "description": "Admin required"
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
-      },
+      }
+    },
+    "/api/v1/courses": {
       "post": {
-        "summary": "Index document",
+        "summary": "Create course",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["title", "text"],
+                "required": ["title", "instructor"],
                 "properties": {
                   "title": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Accessible interfaces"
                   },
-                  "text": {
-                    "type": "string"
+                  "instructor": {
+                    "type": "string",
+                    "example": "Hani"
                   }
                 }
               }
@@ -58,28 +68,132 @@
           "200": {
             "description": "Success"
           },
+          "400": {
+            "description": "Invalid input"
+          },
           "401": {
-            "description": "Invalid workspace key"
+            "description": "Invalid key"
           },
           "403": {
-            "description": "Admin required"
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      }
+    },
+    "/api/v1/lessons": {
+      "post": {
+        "summary": "Add lesson",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["title", "content", "minutes", "parentId"],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "example": "Keyboard basics"
+                  },
+                  "content": {
+                    "type": "string",
+                    "example": "Use Tab to move between controls. A visible focus ring helps you keep your place."
+                  },
+                  "minutes": {
+                    "type": "string",
+                    "example": "10"
+                  },
+                  "parentId": {
+                    "type": "integer",
+                    "example": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid key"
+          },
+          "403": {
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
+          }
+        }
+      },
+      "patch": {
+        "summary": "Update personal progress",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["id", "status"],
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "example": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "example": "Completed",
+                    "enum": ["Not started", "Studying", "Completed"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Invalid key"
+          },
+          "403": {
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }
     },
     "/api/v1/ask": {
       "post": {
-        "summary": "Ask with scoped sources",
+        "summary": "Ask about a single course",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["question"],
+                "required": ["parentId", "question"],
                 "properties": {
+                  "parentId": {
+                    "type": "integer",
+                    "example": 1
+                  },
                   "question": {
-                    "type": "string"
+                    "type": "string",
+                    "example": "Explain the main ideas in these lessons."
                   }
                 }
               }
@@ -90,43 +204,17 @@
           "200": {
             "description": "Success"
           },
-          "401": {
-            "description": "Invalid workspace key"
-          },
-          "403": {
-            "description": "Admin required"
-          }
-        }
-      }
-    },
-    "/api/v1/search": {
-      "post": {
-        "summary": "Search passages",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": ["question"],
-                "properties": {
-                  "question": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success"
+          "400": {
+            "description": "Invalid input"
           },
           "401": {
-            "description": "Invalid workspace key"
+            "description": "Invalid key"
           },
           "403": {
-            "description": "Admin required"
+            "description": "Restricted operation"
+          },
+          "404": {
+            "description": "Not found"
           }
         }
       }

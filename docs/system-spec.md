@@ -1,15 +1,11 @@
-# Document library
+# LearnSpace · Online learning management
 
-Find a passage, compare sources and ask questions with citations.
+Publish courses, study lessons and track each learner’s progress independently.
 
 ## Acceptance scenario
 
-Paste the returns policy or import a text file. Search for “returned” and check the passage number before asking the assistant.
+Create a course and add two lessons. Sign in with a learner key and mark one lesson Completed. That learner sees 50% progress. A second learner starts at zero.
 
-## Permissions
+## Boundaries
 
-An administrator provisions keys on the server. Viewers may list, filter and ask about their own workspace. Admins can also write records. The client cannot choose a tenant in an API request.
-
-## Scope
-
-UTF-8 text and Markdown only. Search ranks word overlap, without hosted embeddings. No PDF parsing or OCR.
+Lessons are text-based. A workspace key grants access to the entire course library. No video hosting, graded exams or certificates.
