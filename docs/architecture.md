@@ -1,6 +1,6 @@
 # LearnSpace architecture
 
-Next.js App Router → REST routes → authentication and JSON middleware → controllers → services → repositories → SQLite.
+JavaScript client → REST routes → authentication and JSON middleware → controllers → services → repositories → SQLite.
 
 The course controller creates the parent. The lesson service verifies membership before writing. Models validate the domain fields and analytics derives completion percentages per workspace key.
 
